@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SweetPick-ING｜拍照二選一即時投票器</title>
+  <title>SweetPick ♡ 甜美拍照二選一投票器</title>
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   
-  <!-- Google Fonts: Zen Maru Gothic (甜美圓體) & Plus Jakarta Sans (現代無襯線) & Noto Sans TC -->
+  <!-- Google Fonts: Zen Maru Gothic (甜美圓體) & Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
   
   <!-- Phosphor Icons -->
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -20,16 +20,18 @@
     tailwind.config = {
       theme: {
         extend: {
+          fontFamily: {
+            sans: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif'],
+          },
           animation: {
             'float': 'float 6s ease-in-out infinite',
-            'pop': 'pop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+            'pop': 'pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
             'wiggle': 'wiggle 2.2s ease-in-out infinite',
           },
           keyframes: {
             float: {
-              '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
-              '33%': { transform: 'translate(16px, -20px) scale(1.06)' },
-              '66%': { transform: 'translate(-12px, 14px) scale(0.96)' },
+              '0%, 100%': { transform: 'translateY(0px) scale(1)' },
+              '50%': { transform: 'translateY(-14px) scale(1.04)' },
             },
             pop: {
               '0%': { transform: 'scale(0.92)', opacity: '0' },
@@ -46,97 +48,20 @@
   </script>
 
   <style>
-    /* ========================================== */
-    /* 雙主題 CSS 變數系統 (預設：甜美風 Sweet)     */
-    /* ========================================== */
-    :root {
-      --font-main: "Zen Maru Gothic", "Noto Sans TC", sans-serif;
-      --bg-gradient: linear-gradient(135deg, #fff1f2 0%, #fce7f3 48%, #f3e8ff 100%);
-      --polka-color: #f9a8d4;
-      --text-primary: #4c1d3d;
-      --text-secondary: #db2777;
-      --text-muted: #f472b6;
-      --card-bg: rgba(255, 255, 255, 0.88);
-      --card-border: rgba(255, 255, 255, 0.96);
-      --card-shadow: 0 20px 40px -15px rgba(244, 114, 182, 0.25), 0 4px 14px rgba(251, 113, 133, 0.12);
-      --input-bg: rgba(253, 242, 248, 0.85);
-      --input-border: #fbcfe8;
-      --sub-card-bg: #ffffff;
-      --sub-card-border: #fce7f3;
-      --pill-bg: #fce7f3;
-      --pill-text: #db2777;
-      --accent-gradient: linear-gradient(to right, #ec4899, #fb7185, #a855f7);
-    }
-
-    /* ing 進行式活力暗黑主題 (Live Active Theme) */
-    body.theme-ing {
-      --font-main: "Plus Jakarta Sans", "Noto Sans TC", sans-serif;
-      --bg-gradient: linear-gradient(135deg, #09090b 0%, #111827 50%, #09090b 100%);
-      --polka-color: rgba(255, 255, 255, 0.06);
-      --text-primary: #fafafa;
-      --text-secondary: #e879f9;
-      --text-muted: #a1a1aa;
-      --card-bg: rgba(24, 24, 27, 0.78);
-      --card-border: rgba(255, 255, 255, 0.12);
-      --card-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.75);
-      --input-bg: rgba(24, 24, 27, 0.95);
-      --input-border: #3f3f46;
-      --sub-card-bg: rgba(24, 24, 27, 0.95);
-      --sub-card-border: #27272a;
-      --pill-bg: rgba(217, 70, 239, 0.18);
-      --pill-text: #f0abfc;
-      --accent-gradient: linear-gradient(to right, #c026d3, #7c3aed, #06b6d4);
-    }
-
     body {
-      font-family: var(--font-main);
-      background: var(--bg-gradient);
-      color: var(--text-primary);
+      background: linear-gradient(135deg, #fff1f2 0%, #fce7f3 48%, #f3e8ff 100%);
+      color: #4c1d3d;
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
-      transition: background 0.4s ease, color 0.3s ease;
     }
-
-    .polka-bg {
-      background-image: radial-gradient(var(--polka-color) 1.5px, transparent 1.5px);
-      background-size: 24px 24px;
-    }
-
-    .theme-card {
-      background: var(--card-bg);
+    
+    /* 甜美奶油玻璃卡片 */
+    .sweet-card {
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 2px solid var(--card-border);
-      box-shadow: var(--card-shadow);
-      transition: all 0.3s ease;
-    }
-
-    .theme-input {
-      background: var(--input-bg);
-      border: 2px solid var(--input-border);
-      color: var(--text-primary);
-      transition: all 0.2s ease;
-    }
-    .theme-input:focus {
-      border-color: #ec4899;
-      outline: none;
-    }
-    body.theme-ing .theme-input:focus {
-      border-color: #d946ef;
-    }
-
-    .theme-subcard {
-      background: var(--sub-card-bg);
-      border-color: var(--sub-card-border);
-    }
-
-    .theme-pill {
-      background: var(--pill-bg);
-      color: var(--pill-text);
-    }
-
-    .theme-btn-primary {
-      background: var(--accent-gradient);
+      border: 2px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 20px 40px -15px rgba(244, 114, 182, 0.25), 0 4px 14px rgba(251, 113, 133, 0.12);
     }
 
     /* 1:1 正方形裁切容器 */
@@ -154,9 +79,15 @@
       object-fit: cover;
     }
 
-    /* 進度條平滑過渡 */
+    /* 果凍進度條動畫 */
     .bar-fill {
       transition: width 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* 馬卡龍點點背景 */
+    .polka-bg {
+      background-image: radial-gradient(#f9a8d4 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
     }
 
     ::-webkit-scrollbar {
@@ -165,55 +96,47 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-start relative polka-bg">
+<body class="min-h-screen flex flex-col items-center justify-start relative polka-bg selection:bg-pink-400 selection:text-white">
 
-  <!-- 背景動態光暈 -->
+  <!-- 背景夢幻光暈 -->
   <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-    <div id="blob1" class="absolute -top-20 -left-20 w-72 h-72 bg-pink-300/40 rounded-full blur-3xl animate-float"></div>
-    <div id="blob2" class="absolute top-1/3 -right-20 w-80 h-80 bg-purple-300/35 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
-    <div id="blob3" class="absolute -bottom-20 left-1/4 w-72 h-72 bg-rose-200/50 rounded-full blur-3xl animate-float" style="animation-delay: 4s;"></div>
+    <div class="absolute -top-20 -left-20 w-72 h-72 bg-pink-300/40 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute top-1/3 -right-20 w-80 h-80 bg-purple-300/35 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+    <div class="absolute -bottom-20 left-1/4 w-72 h-72 bg-rose-200/50 rounded-full blur-3xl animate-float" style="animation-delay: 4s;"></div>
   </div>
 
   <!-- 主容器 -->
   <div class="w-full max-w-md min-h-screen flex flex-col px-4 py-5 relative z-10">
 
     <!-- 頂部導覽列 -->
-    <header class="flex items-center justify-between mb-5 gap-2">
-      <div onclick="goHome()" class="flex items-center gap-2 cursor-pointer group shrink-0">
-        <div id="brandLogoBox" class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pink-500 via-rose-400 to-purple-400 flex items-center justify-center shadow-lg shadow-pink-300/50 group-hover:scale-105 transition">
-          <i id="brandLogoIcon" class="ph-fill ph-heart text-white text-xl animate-pulse"></i>
+    <header class="flex items-center justify-between mb-5">
+      <div onclick="goHome()" class="flex items-center gap-2.5 cursor-pointer group">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pink-500 via-rose-400 to-purple-400 flex items-center justify-center shadow-lg shadow-pink-300/60 group-hover:scale-105 transition">
+          <i class="ph-fill ph-heart text-white text-xl animate-pulse"></i>
         </div>
         <div>
           <div class="flex items-center gap-1.5">
-            <span id="brandTitle" class="font-black text-lg tracking-tight text-pink-600">SweetPick</span>
-            <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold theme-pill">
-              <span class="w-1.5 h-1.5 rounded-full bg-current animate-ping"></span>
-              LIVE
+            <span class="font-black text-xl tracking-tight text-pink-600">SweetPick</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-pink-100 text-pink-600 border border-pink-200">
+              ♡ 拍拍二選一
             </span>
           </div>
-          <p class="text-[10px] font-medium opacity-75 -mt-0.5">拍拍二選一・即時開票</p>
+          <p class="text-[11px] font-medium text-pink-400 -mt-0.5">選擇困難救星・一秒幫你決定</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5">
-        <!-- 主題切換鈕 (甜美風 ⇄ ing 活力風) -->
-        <button id="themeToggleBtn" onclick="toggleTheme()" title="切換甜美風 / ing活力風"
-          class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold theme-card flex items-center gap-1 hover:scale-105 active:scale-95 transition">
-          <i id="themeIcon" class="ph-fill ph-sparkle text-pink-500 text-sm"></i>
-          <span id="themeText">甜美風</span>
-        </button>
-
-        <!-- CodePen 測試模式切換鈕 (GAS 連線 ⇄ 本地模擬) -->
+      <div class="flex items-center gap-2">
+        <!-- CodePen 測試模式切換鈕 -->
         <button id="mockToggleBtn" onclick="toggleMockMode()" title="切換真實 GAS / 本地模擬測試"
-          class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold theme-card flex items-center gap-1 hover:scale-105 active:scale-95 transition">
-          <i id="modeIcon" class="ph-bold ph-cloud-check text-emerald-500 text-sm"></i>
-          <span id="modeText">GAS</span>
+          class="px-2.5 py-1.5 rounded-2xl text-[11px] font-bold border-2 transition flex items-center gap-1 bg-white/90 border-pink-200 text-pink-600 hover:bg-pink-50 shadow-sm">
+          <i class="ph-bold ph-cloud-heart text-pink-500 text-sm" id="modeIcon"></i>
+          <span id="modeText">GAS 連線</span>
         </button>
 
         <!-- 右上角隱藏彩蛋 (連續點擊 3 下喚出房主提前開票) -->
         <button id="secretAdminBtn" onclick="handleSecretClick()" aria-label="隱藏彩蛋"
-          class="w-9 h-9 rounded-xl theme-card flex items-center justify-center opacity-70 hover:opacity-100 active:scale-90 transition">
-          <i class="ph-fill ph-crown text-amber-400 text-base"></i>
+          class="w-9 h-9 rounded-2xl bg-white/85 border-2 border-pink-100 flex items-center justify-center text-pink-300 hover:text-pink-500 active:scale-90 transition shadow-sm">
+          <i class="ph-fill ph-sparkle text-lg"></i>
         </button>
       </div>
     </header>
@@ -222,67 +145,67 @@
     <!-- 視圖 1：建立投票 (Create View)               -->
     <!-- ========================================== -->
     <main id="createView" class="flex-1 flex flex-col gap-4 animate-pop">
-      <div class="theme-card rounded-[2rem] p-5 flex flex-col gap-5">
+      <div class="sweet-card rounded-[2rem] p-5 flex flex-col gap-5">
         
         <!-- 投票題目輸入 -->
         <div>
-          <label class="flex items-center justify-between text-xs font-bold mb-2">
-            <span><i class="ph-fill ph-chat-circle-dots text-pink-500 mr-1 text-sm"></i>投票題目 / 猶豫什麼呢？</span>
-            <span class="text-[10px] px-2 py-0.5 rounded-full theme-pill font-bold">必填</span>
+          <label class="flex items-center justify-between text-xs font-bold text-pink-600 mb-2">
+            <span><i class="ph-fill ph-chat-circle-dots text-pink-500 mr-1 text-sm"></i>今天想請大家幫你挑什麼呢？</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-100 text-rose-500">必填</span>
           </label>
-          <input id="pollTitleInput" type="text" maxlength="40" placeholder="例如：約會穿哪件？午餐吃哪間？"
-            class="w-full theme-input rounded-2xl px-4 py-3.5 text-sm font-bold placeholder-pink-300/70" />
+          <input id="pollTitleInput" type="text" maxlength="40" placeholder="例如：約會穿哪件洋裝？下午茶吃哪家？"
+            class="w-full bg-pink-50/70 border-2 border-pink-200/80 focus:border-pink-400 focus:bg-white rounded-2xl px-4 py-3.5 text-sm font-bold text-rose-950 placeholder-pink-300 outline-none transition" />
         </div>
 
         <!-- 雙圖拍照區 (1:1 正方形自動裁切壓縮 800px) -->
         <div>
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold">
-              <i class="ph-fill ph-camera text-purple-400 mr-1 text-sm"></i>拍攝或上傳 A / B 照片
+            <span class="text-xs font-bold text-pink-600">
+              <i class="ph-fill ph-camera text-purple-400 mr-1 text-sm"></i>拍下兩個心動選項
             </span>
-            <span class="text-[11px] opacity-70">自動 1:1 裁切 800px</span>
+            <span class="text-[11px] font-medium text-pink-400">自動 1:1 裁切 800px</span>
           </div>
 
           <div class="grid grid-cols-2 gap-3.5">
             <!-- 選項 A -->
             <div class="flex flex-col gap-2">
-              <div onclick="triggerFileInput('A')" class="square-box rounded-3xl theme-input border-dashed cursor-pointer group transition relative shadow-inner">
+              <div onclick="triggerFileInput('A')" class="square-box rounded-3xl bg-rose-50/90 border-2 border-dashed border-pink-300 hover:border-pink-500 cursor-pointer group transition relative shadow-inner">
                 <div id="placeholderA" class="flex flex-col items-center justify-center p-3 text-center">
-                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-pink-500 to-rose-400 text-white flex items-center justify-center mb-2 shadow-md group-hover:scale-110 transition">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-pink-400 to-rose-300 text-white flex items-center justify-center mb-2 shadow-md shadow-pink-200 group-hover:scale-110 transition">
                     <i class="ph-bold ph-camera-plus text-2xl"></i>
                   </div>
-                  <span class="text-xs font-extrabold text-pink-500">拍選項 A</span>
-                  <span class="text-[10px] opacity-65 mt-0.5">點擊開啟相機</span>
+                  <span class="text-xs font-extrabold text-pink-600">拍選項 A</span>
+                  <span class="text-[10px] text-pink-400 mt-0.5">點擊開啟相機</span>
                 </div>
                 <img id="previewA" class="hidden" alt="選項 A 預覽" />
-                <span class="top-2.5 left-2.5 !w-7 !h-7 !inset-auto rounded-xl bg-pink-500 text-white font-black text-xs flex items-center justify-center shadow-md border border-white/50">A</span>
-                <button type="button" id="retakeA" onclick="event.stopPropagation(); triggerFileInput('A')" class="hidden bottom-2.5 right-2.5 !w-8 !h-8 !inset-auto rounded-full bg-black/70 text-white flex items-center justify-center shadow-md backdrop-blur-md">
+                <span class="top-2.5 left-2.5 !w-7 !h-7 !inset-auto rounded-xl bg-pink-500 text-white font-black text-xs flex items-center justify-center shadow-md border border-white/60">A</span>
+                <button type="button" id="retakeA" onclick="event.stopPropagation(); triggerFileInput('A')" class="hidden bottom-2.5 right-2.5 !w-8 !h-8 !inset-auto rounded-full bg-white/90 text-pink-600 flex items-center justify-center shadow-md border border-pink-200">
                   <i class="ph-bold ph-arrows-clockwise text-sm"></i>
                 </button>
               </div>
               <input id="labelAInput" type="text" maxlength="12" placeholder="A 名稱 (選填)"
-                class="w-full theme-input rounded-xl px-3 py-2 text-xs font-bold text-center placeholder-pink-300/60" />
+                class="w-full bg-pink-50/70 border-2 border-pink-100 focus:border-pink-400 focus:bg-white rounded-xl px-3 py-2 text-xs font-bold text-center text-rose-950 placeholder-pink-300 outline-none transition" />
               <input id="fileInputA" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleImageSelect(event, 'A')" />
             </div>
 
             <!-- 選項 B -->
             <div class="flex flex-col gap-2">
-              <div onclick="triggerFileInput('B')" class="square-box rounded-3xl theme-input border-dashed cursor-pointer group transition relative shadow-inner">
+              <div onclick="triggerFileInput('B')" class="square-box rounded-3xl bg-purple-50/90 border-2 border-dashed border-purple-300 hover:border-purple-500 cursor-pointer group transition relative shadow-inner">
                 <div id="placeholderB" class="flex flex-col items-center justify-center p-3 text-center">
-                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-500 to-cyan-400 text-white flex items-center justify-center mb-2 shadow-md group-hover:scale-110 transition">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-400 to-fuchsia-300 text-white flex items-center justify-center mb-2 shadow-md shadow-purple-200 group-hover:scale-110 transition">
                     <i class="ph-bold ph-camera-plus text-2xl"></i>
                   </div>
-                  <span class="text-xs font-extrabold text-purple-500">拍選項 B</span>
-                  <span class="text-[10px] opacity-65 mt-0.5">點擊開啟相機</span>
+                  <span class="text-xs font-extrabold text-purple-600">拍選項 B</span>
+                  <span class="text-[10px] text-purple-400 mt-0.5">點擊開啟相機</span>
                 </div>
                 <img id="previewB" class="hidden" alt="選項 B 預覽" />
-                <span class="top-2.5 left-2.5 !w-7 !h-7 !inset-auto rounded-xl bg-purple-500 text-white font-black text-xs flex items-center justify-center shadow-md border border-white/50">B</span>
-                <button type="button" id="retakeB" onclick="event.stopPropagation(); triggerFileInput('B')" class="hidden bottom-2.5 right-2.5 !w-8 !h-8 !inset-auto rounded-full bg-black/70 text-white flex items-center justify-center shadow-md backdrop-blur-md">
+                <span class="top-2.5 left-2.5 !w-7 !h-7 !inset-auto rounded-xl bg-purple-500 text-white font-black text-xs flex items-center justify-center shadow-md border border-white/60">B</span>
+                <button type="button" id="retakeB" onclick="event.stopPropagation(); triggerFileInput('B')" class="hidden bottom-2.5 right-2.5 !w-8 !h-8 !inset-auto rounded-full bg-white/90 text-purple-600 flex items-center justify-center shadow-md border border-purple-200">
                   <i class="ph-bold ph-arrows-clockwise text-sm"></i>
                 </button>
               </div>
               <input id="labelBInput" type="text" maxlength="12" placeholder="B 名稱 (選填)"
-                class="w-full theme-input rounded-xl px-3 py-2 text-xs font-bold text-center placeholder-purple-300/60" />
+                class="w-full bg-purple-50/70 border-2 border-purple-100 focus:border-purple-400 focus:bg-white rounded-xl px-3 py-2 text-xs font-bold text-center text-rose-950 placeholder-purple-300 outline-none transition" />
               <input id="fileInputB" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleImageSelect(event, 'B')" />
             </div>
           </div>
@@ -291,47 +214,47 @@
         <!-- 精確截止時間設定 -->
         <div>
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold">
+            <span class="text-xs font-bold text-pink-600">
               <i class="ph-fill ph-clock-countdown text-amber-400 mr-1 text-sm"></i>幾點幾分截止開票？
             </span>
             <div class="flex gap-1.5">
-              <button type="button" onclick="setQuickDeadline(5)" class="px-2.5 py-0.5 rounded-full theme-pill text-[11px] font-bold hover:brightness-95 transition">+5分</button>
-              <button type="button" onclick="setQuickDeadline(30)" class="px-2.5 py-0.5 rounded-full theme-pill text-[11px] font-bold hover:brightness-95 transition">+30分</button>
-              <button type="button" onclick="setQuickDeadline(60)" class="px-2.5 py-0.5 rounded-full theme-pill text-[11px] font-bold hover:brightness-95 transition">+1小時</button>
+              <button type="button" onclick="setQuickDeadline(5)" class="px-2.5 py-0.5 rounded-full bg-pink-100 hover:bg-pink-200 text-[11px] font-bold text-pink-600 transition">+5分</button>
+              <button type="button" onclick="setQuickDeadline(30)" class="px-2.5 py-0.5 rounded-full bg-pink-100 hover:bg-pink-200 text-[11px] font-bold text-pink-600 transition">+30分</button>
+              <button type="button" onclick="setQuickDeadline(60)" class="px-2.5 py-0.5 rounded-full bg-pink-100 hover:bg-pink-200 text-[11px] font-bold text-pink-600 transition">+1小時</button>
             </div>
           </div>
           <input id="deadlineInput" type="datetime-local"
-            class="w-full theme-input rounded-2xl px-4 py-3 text-sm font-bold" />
+            class="w-full bg-pink-50/70 border-2 border-pink-200/80 focus:border-pink-400 focus:bg-white rounded-2xl px-4 py-3 text-sm font-bold text-rose-900 outline-none transition" />
         </div>
 
         <!-- 建立按鈕 -->
         <button id="createSubmitBtn" onclick="submitCreatePoll()"
-          class="w-full py-4 rounded-2xl font-black text-sm tracking-wide text-white theme-btn-primary hover:brightness-105 active:scale-[0.98] shadow-xl shadow-pink-500/25 transition flex items-center justify-center gap-2">
+          class="w-full py-4 rounded-2xl font-black text-sm tracking-wide text-white bg-gradient-to-r from-pink-500 via-rose-400 to-purple-500 hover:brightness-105 active:scale-[0.98] shadow-xl shadow-pink-300/60 transition flex items-center justify-center gap-2">
           <i class="ph-fill ph-magic-wand text-lg"></i>
-          <span>發起即時投票・產生專屬連結</span>
+          <span>產生專屬投票連結 ♡</span>
         </button>
 
       </div>
 
       <!-- CodePen 快速體驗區 -->
-      <div class="theme-card rounded-2xl p-3.5 flex items-center justify-between gap-2">
+      <div class="sweet-card rounded-2xl p-3.5 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
-          <span class="w-8 h-8 rounded-xl theme-pill flex items-center justify-center">
+          <span class="w-8 h-8 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center">
             <i class="ph-fill ph-cake text-base"></i>
           </span>
           <div>
-            <p class="text-xs font-extrabold">CodePen 一鍵試玩</p>
-            <p class="text-[10px] opacity-70">免相機直接預覽投票與倒數開票</p>
+            <p class="text-xs font-extrabold text-rose-950">CodePen 快速預覽</p>
+            <p class="text-[10px] text-pink-400">載入內建下午茶二選一範例</p>
           </div>
         </div>
-        <button onclick="loadDemoPoll()" class="px-3.5 py-1.5 rounded-xl theme-pill text-xs font-extrabold hover:brightness-95 transition">
-          載入範例 ✨
+        <button onclick="loadDemoPoll()" class="px-3.5 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-700 text-xs font-extrabold transition">
+          試玩範例 ✨
         </button>
       </div>
 
       <!-- 底部說明 -->
-      <p class="text-center text-[11px] font-medium opacity-70 px-3 leading-relaxed">
-        小秘密：連點右上角 <i class="ph-fill ph-crown text-amber-400"></i> 3 下可喚出房主提前開票彩蛋！
+      <p class="text-center text-[11px] font-medium text-pink-400/90 px-3 leading-relaxed">
+        小秘密：連點右上角 <i class="ph-fill ph-sparkle text-pink-500"></i> 3 下可喚出房主提前開票彩蛋！
       </p>
     </main>
 
@@ -341,90 +264,90 @@
     <main id="voteView" class="hidden flex-1 flex flex-col gap-4 animate-pop">
       
       <!-- 狀態與即時倒數計時器 -->
-      <div class="theme-card rounded-2xl px-4 py-3 flex items-center justify-between">
+      <div class="sweet-card rounded-2xl px-4 py-3 flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <span id="statusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold theme-pill">
-            <span class="w-2 h-2 rounded-full bg-current animate-ping"></span>
+          <span id="statusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-pink-100 text-pink-600 border border-pink-200">
+            <span class="w-2 h-2 rounded-full bg-pink-500 animate-ping"></span>
             投票進行中
           </span>
         </div>
-        <div class="flex items-center gap-1.5 text-right theme-pill px-3 py-1 rounded-xl">
-          <i class="ph-fill ph-timer text-sm"></i>
-          <span id="countdownDisplay" class="font-mono font-black text-sm tracking-wider">--:--:--</span>
+        <div class="flex items-center gap-1.5 text-right bg-rose-50 px-3 py-1 rounded-xl border border-pink-100">
+          <i class="ph-fill ph-timer text-pink-500 text-sm"></i>
+          <span id="countdownDisplay" class="font-mono font-black text-sm text-pink-600 tracking-wider">--:--:--</span>
         </div>
       </div>
 
       <!-- 投票主卡片 -->
-      <div class="theme-card rounded-[2rem] p-5 flex flex-col gap-5">
+      <div class="sweet-card rounded-[2rem] p-5 flex flex-col gap-5">
         
         <!-- 題目與總票數 -->
         <div class="text-center">
-          <span id="pollIdTag" class="inline-block text-[10px] font-mono font-bold theme-pill px-3 py-0.5 rounded-full mb-2">#P000000</span>
-          <h1 id="displayPollTitle" class="text-xl font-black leading-snug">載入題目中...</h1>
-          <p id="totalVotesText" class="text-xs font-medium opacity-80 mt-1">目前累積 <strong class="font-black">0</strong> 票</p>
+          <span id="pollIdTag" class="inline-block text-[10px] font-mono font-bold text-pink-400 bg-pink-50 px-3 py-0.5 rounded-full border border-pink-200 mb-2">#P000000</span>
+          <h1 id="displayPollTitle" class="text-xl font-black text-rose-950 leading-snug">載入甜蜜題目中...</h1>
+          <p id="totalVotesText" class="text-xs font-medium text-pink-500 mt-1">目前累積 <strong class="text-pink-600 font-black">0</strong> 票</p>
         </div>
 
         <!-- 雙圖對決區 -->
         <div class="grid grid-cols-2 gap-3.5 relative">
           
-          <!-- VS 徽章 -->
-          <div class="absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full theme-card flex items-center justify-center shadow-lg animate-wiggle">
+          <!-- 愛心 VS 徽章 -->
+          <div class="absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white border-2 border-pink-200 flex items-center justify-center shadow-lg shadow-pink-200/60 animate-wiggle">
             <span class="text-xs font-black text-transparent bg-clip-text bg-gradient-to-tr from-pink-500 to-purple-500">VS</span>
           </div>
 
           <!-- 選項 A 卡片 -->
-          <div id="cardOptionA" onclick="castVote('A')" class="group cursor-pointer rounded-3xl theme-subcard border-2 hover:border-pink-400 overflow-hidden transition-all duration-300 flex flex-col relative shadow-sm">
-            <div class="square-box bg-pink-500/10">
+          <div id="cardOptionA" onclick="castVote('A')" class="group cursor-pointer rounded-3xl bg-white border-2 border-pink-100 hover:border-pink-400 overflow-hidden transition-all duration-300 flex flex-col relative shadow-sm">
+            <div class="square-box bg-pink-50">
               <img id="displayImgA" src="" alt="選項 A" referrerpolicy="no-referrer" class="group-hover:scale-105 transition duration-500" />
-              <span class="top-2.5 left-2.5 !w-7 !h-7 !inset-auto rounded-xl bg-pink-500 text-white font-black text-xs flex items-center justify-center shadow-md border border-white/50">A</span>
+              <span class="top-2.5 left-2.5 !w-7 !h-7 !inset-auto rounded-xl bg-pink-500 text-white font-black text-xs flex items-center justify-center shadow-md border border-white/60">A</span>
               <!-- 獲勝皇冠 -->
-              <div id="crownA" class="hidden top-2.5 right-2.5 !w-8 !h-8 !inset-auto rounded-full bg-amber-300 text-amber-950 flex items-center justify-center shadow-lg border-2 border-white animate-bounce">
+              <div id="crownA" class="hidden top-2.5 right-2.5 !w-8 !h-8 !inset-auto rounded-full bg-amber-300 text-amber-900 flex items-center justify-center shadow-lg border-2 border-white animate-bounce">
                 <i class="ph-fill ph-crown text-lg"></i>
               </div>
               <!-- 已選標記 -->
-              <div id="votedBadgeA" class="hidden bottom-2.5 right-2.5 !w-auto !h-auto !inset-auto px-2.5 py-0.5 rounded-full bg-pink-500 text-white text-[10px] font-bold flex items-center gap-1 shadow border border-white/50">
-                <i class="ph-fill ph-heart"></i> 已選
+              <div id="votedBadgeA" class="hidden bottom-2.5 right-2.5 !w-auto !h-auto !inset-auto px-2.5 py-0.5 rounded-full bg-pink-500 text-white text-[10px] font-bold flex items-center gap-1 shadow border border-white/60">
+                <i class="ph-fill ph-heart"></i> 已選 A
               </div>
             </div>
-            <div class="p-3 flex-1 flex flex-col justify-between">
-              <p id="displayLabelA" class="text-xs font-extrabold text-center text-pink-500 truncate">選項 A</p>
+            <div class="p-3 flex-1 flex flex-col justify-between bg-white">
+              <p id="displayLabelA" class="text-xs font-extrabold text-center text-pink-600 truncate">選項 A</p>
               <!-- 開票長條圖 -->
-              <div id="resultBoxA" class="hidden mt-2 pt-2 border-t border-pink-500/15">
+              <div id="resultBoxA" class="hidden mt-2 pt-2 border-t border-pink-100">
                 <div class="flex justify-between items-baseline text-xs mb-1">
                   <span id="percentA" class="font-black text-pink-500 text-sm">0%</span>
-                  <span id="countA" class="text-[11px] font-bold opacity-70">0 票</span>
+                  <span id="countA" class="text-[11px] font-bold text-pink-400">0 票</span>
                 </div>
-                <div class="w-full h-2.5 rounded-full bg-pink-500/15 overflow-hidden">
-                  <div id="barA" class="bar-fill h-full bg-gradient-to-r from-pink-500 to-rose-400 rounded-full" style="width: 0%"></div>
+                <div class="w-full h-2.5 rounded-full bg-pink-100 overflow-hidden">
+                  <div id="barA" class="bar-fill h-full bg-gradient-to-r from-pink-400 to-rose-500 rounded-full" style="width: 0%"></div>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- 選項 B 卡片 -->
-          <div id="cardOptionB" onclick="castVote('B')" class="group cursor-pointer rounded-3xl theme-subcard border-2 hover:border-purple-400 overflow-hidden transition-all duration-300 flex flex-col relative shadow-sm">
-            <div class="square-box bg-purple-500/10">
+          <div id="cardOptionB" onclick="castVote('B')" class="group cursor-pointer rounded-3xl bg-white border-2 border-purple-100 hover:border-purple-400 overflow-hidden transition-all duration-300 flex flex-col relative shadow-sm">
+            <div class="square-box bg-purple-50">
               <img id="displayImgB" src="" alt="選項 B" referrerpolicy="no-referrer" class="group-hover:scale-105 transition duration-500" />
-              <span class="top-2.5 left-2.5 !w-7 !h-7 !inset-auto rounded-xl bg-purple-500 text-white font-black text-xs flex items-center justify-center shadow-md border border-white/50">B</span>
+              <span class="top-2.5 left-2.5 !w-7 !h-7 !inset-auto rounded-xl bg-purple-500 text-white font-black text-xs flex items-center justify-center shadow-md border border-white/60">B</span>
               <!-- 獲勝皇冠 -->
-              <div id="crownB" class="hidden top-2.5 right-2.5 !w-8 !h-8 !inset-auto rounded-full bg-amber-300 text-amber-950 flex items-center justify-center shadow-lg border-2 border-white animate-bounce">
+              <div id="crownB" class="hidden top-2.5 right-2.5 !w-8 !h-8 !inset-auto rounded-full bg-amber-300 text-amber-900 flex items-center justify-center shadow-lg border-2 border-white animate-bounce">
                 <i class="ph-fill ph-crown text-lg"></i>
               </div>
               <!-- 已選標記 -->
-              <div id="votedBadgeB" class="hidden bottom-2.5 right-2.5 !w-auto !h-auto !inset-auto px-2.5 py-0.5 rounded-full bg-purple-500 text-white text-[10px] font-bold flex items-center gap-1 shadow border border-white/50">
-                <i class="ph-fill ph-heart"></i> 已選
+              <div id="votedBadgeB" class="hidden bottom-2.5 right-2.5 !w-auto !h-auto !inset-auto px-2.5 py-0.5 rounded-full bg-purple-500 text-white text-[10px] font-bold flex items-center gap-1 shadow border border-white/60">
+                <i class="ph-fill ph-heart"></i> 已選 B
               </div>
             </div>
-            <div class="p-3 flex-1 flex flex-col justify-between">
-              <p id="displayLabelB" class="text-xs font-extrabold text-center text-purple-500 truncate">選項 B</p>
+            <div class="p-3 flex-1 flex flex-col justify-between bg-white">
+              <p id="displayLabelB" class="text-xs font-extrabold text-center text-purple-600 truncate">選項 B</p>
               <!-- 開票長條圖 -->
-              <div id="resultBoxB" class="hidden mt-2 pt-2 border-t border-purple-500/15">
+              <div id="resultBoxB" class="hidden mt-2 pt-2 border-t border-purple-100">
                 <div class="flex justify-between items-baseline text-xs mb-1">
                   <span id="percentB" class="font-black text-purple-500 text-sm">0%</span>
-                  <span id="countB" class="text-[11px] font-bold opacity-70">0 票</span>
+                  <span id="countB" class="text-[11px] font-bold text-purple-400">0 票</span>
                 </div>
-                <div class="w-full h-2.5 rounded-full bg-purple-500/15 overflow-hidden">
-                  <div id="barB" class="bar-fill h-full bg-gradient-to-r from-purple-500 to-cyan-400 rounded-full" style="width: 0%"></div>
+                <div class="w-full h-2.5 rounded-full bg-purple-100 overflow-hidden">
+                  <div id="barB" class="bar-fill h-full bg-gradient-to-r from-purple-400 to-fuchsia-500 rounded-full" style="width: 0%"></div>
                 </div>
               </div>
             </div>
@@ -434,24 +357,24 @@
 
         <!-- 底部提示與分享列 -->
         <div class="flex flex-col gap-2.5 pt-1">
-          <p id="voteHintText" class="text-center text-xs font-bold opacity-85">
+          <p id="voteHintText" class="text-center text-xs font-bold text-pink-500">
             ✨ 點擊喜歡的照片投下心動一票吧！
           </p>
 
           <!-- 專屬分享網址顯示框 (方便 CodePen 預覽與一鍵複製) -->
-          <div class="theme-input rounded-2xl px-3 py-2 flex items-center justify-between gap-2">
-            <span id="shareUrlPreview" class="text-[11px] font-mono opacity-85 truncate select-all">?poll=P000000</span>
+          <div class="bg-pink-50/90 border border-pink-200 rounded-2xl px-3 py-2 flex items-center justify-between gap-2">
+            <span id="shareUrlPreview" class="text-[11px] font-mono text-pink-600 truncate select-all">?poll=P000000</span>
             <button onclick="copyShareLink()" class="shrink-0 px-2.5 py-1 rounded-xl bg-pink-500 hover:bg-pink-600 text-white text-[11px] font-bold transition">
               複製網址
             </button>
           </div>
 
           <div class="grid grid-cols-5 gap-2">
-            <button onclick="copyShareLink()" class="col-span-4 py-3.5 rounded-2xl font-extrabold text-xs text-white theme-btn-primary hover:brightness-105 shadow-md active:scale-[0.98] transition flex items-center justify-center gap-2">
+            <button onclick="copyShareLink()" class="col-span-4 py-3.5 rounded-2xl font-extrabold text-xs text-white bg-gradient-to-r from-pink-400 to-purple-400 hover:brightness-105 shadow-md shadow-pink-200 active:scale-[0.98] transition flex items-center justify-center gap-2">
               <i class="ph-bold ph-share-network text-base"></i>
-              <span>分享 ?poll= 連結給朋友投票</span>
+              <span>複製專屬連結傳給閨蜜朋友</span>
             </button>
-            <button onclick="refreshPollData(true)" title="同步最新票數" class="col-span-1 py-3.5 rounded-2xl font-bold text-xs theme-pill active:scale-95 transition flex items-center justify-center">
+            <button onclick="refreshPollData(true)" title="同步最新票數" class="col-span-1 py-3.5 rounded-2xl font-bold text-xs text-pink-600 bg-pink-50 hover:bg-pink-100 border-2 border-pink-200 active:scale-95 transition flex items-center justify-center">
               <i id="refreshIcon" class="ph-bold ph-arrows-clockwise text-base"></i>
             </button>
           </div>
@@ -460,9 +383,9 @@
       </div>
 
       <!-- 返回建立新投票 -->
-      <button onclick="goHome()" class="w-full py-3.5 rounded-2xl text-xs font-extrabold theme-card hover:scale-[1.01] transition flex items-center justify-center gap-1.5">
+      <button onclick="goHome()" class="w-full py-3.5 rounded-2xl text-xs font-extrabold text-pink-600 hover:bg-white bg-white/75 border-2 border-white shadow-sm transition flex items-center justify-center gap-1.5">
         <i class="ph-fill ph-plus-circle text-base text-pink-500"></i>
-        <span>我也要發起一個二選一投票</span>
+        <span>我也要發起一個甜美二選一</span>
       </button>
 
     </main>
@@ -472,32 +395,32 @@
   <!-- ========================================== -->
   <!-- 隱藏管理員開票 Modal (action: "reveal")     -->
   <!-- ========================================== -->
-  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="theme-card w-full max-w-sm rounded-[2rem] p-6 animate-pop">
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-pink-950/40 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="sweet-card w-full max-w-sm rounded-[2rem] p-6 border-2 border-pink-300 animate-pop">
       <div class="flex items-center justify-between mb-4">
         <div class="flex items-center gap-2">
-          <div class="w-9 h-9 rounded-2xl bg-amber-400/20 text-amber-500 flex items-center justify-center">
+          <div class="w-9 h-9 rounded-2xl bg-amber-100 text-amber-500 flex items-center justify-center">
             <i class="ph-fill ph-crown text-xl"></i>
           </div>
-          <h3 class="font-black text-base">房主隱藏開票彩蛋</h3>
+          <h3 class="font-black text-base text-rose-950">房主隱藏開票彩蛋</h3>
         </div>
-        <button onclick="closeAdminModal()" class="opacity-60 hover:opacity-100">
+        <button onclick="closeAdminModal()" class="text-pink-400 hover:text-pink-600">
           <i class="ph-bold ph-x text-lg"></i>
         </button>
       </div>
       
-      <p class="text-xs font-medium opacity-85 leading-relaxed mb-4">
-        觸發隱藏彩蛋成功！按下立即開票後，投票將立刻鎖定為 <code class="text-pink-500 font-bold">revealed</code> 並公布最終冠軍 ♡
+      <p class="text-xs font-medium text-rose-800 leading-relaxed mb-4">
+        發現小彩蛋囉！按下立即開票後，投票會立刻鎖定為 <code class="text-pink-600 font-bold">revealed</code> 並公布最終獲得最多愛心的冠軍選項 ♡
       </p>
 
-      <div class="theme-input rounded-2xl p-3 mb-5 text-xs flex justify-between items-center">
-        <span class="font-bold opacity-75">目前投票編號：</span>
-        <span id="adminModalPollId" class="font-mono font-black text-pink-500">無</span>
+      <div class="bg-pink-50 rounded-2xl p-3 mb-5 border border-pink-200 text-xs flex justify-between items-center">
+        <span class="text-pink-500 font-bold">目前投票編號：</span>
+        <span id="adminModalPollId" class="font-mono font-black text-pink-600">無</span>
       </div>
 
       <div class="flex gap-2.5">
-        <button onclick="closeAdminModal()" class="flex-1 py-3 rounded-2xl text-xs font-bold theme-pill transition">先不要</button>
-        <button onclick="forceRevealPoll()" class="flex-1 py-3 rounded-2xl text-xs font-black bg-gradient-to-r from-pink-500 to-amber-400 text-white hover:brightness-105 transition shadow-lg">
+        <button onclick="closeAdminModal()" class="flex-1 py-3 rounded-2xl text-xs font-bold bg-pink-100 text-pink-600 hover:bg-pink-200 transition">先不要</button>
+        <button onclick="forceRevealPoll()" class="flex-1 py-3 rounded-2xl text-xs font-black bg-gradient-to-r from-pink-500 to-amber-400 text-white hover:brightness-105 transition shadow-lg shadow-pink-200">
           立即提前開票 ✨
         </button>
       </div>
@@ -507,29 +430,28 @@
   <!-- ========================================== -->
   <!-- 全域 Loading 遮罩 & Toast 提示              -->
   <!-- ========================================== -->
-  <div id="loadingOverlay" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-md flex flex-col items-center justify-center gap-3">
-    <div class="w-14 h-14 rounded-3xl theme-btn-primary flex items-center justify-center shadow-xl animate-bounce">
+  <div id="loadingOverlay" class="hidden fixed inset-0 z-50 bg-white/75 backdrop-blur-md flex flex-col items-center justify-center gap-3">
+    <div class="w-14 h-14 rounded-3xl bg-gradient-to-tr from-pink-400 to-purple-400 flex items-center justify-center shadow-xl shadow-pink-200 animate-bounce">
       <i class="ph-fill ph-heart text-white text-2xl"></i>
     </div>
-    <p id="loadingText" class="text-sm font-black text-white tracking-wide drop-shadow">正在上傳美照到雲端...</p>
+    <p id="loadingText" class="text-sm font-black text-pink-600 tracking-wide">正在上傳美照到雲端...</p>
   </div>
 
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
-    <div class="px-4 py-2.5 rounded-full theme-card text-xs font-extrabold shadow-2xl flex items-center gap-2">
+    <div class="px-4 py-2.5 rounded-full bg-white/95 border-2 border-pink-200 text-rose-900 text-xs font-extrabold shadow-xl shadow-pink-200/50 flex items-center gap-2 backdrop-blur-md">
       <i id="toastIcon" class="ph-fill ph-heart text-pink-500 text-base"></i>
       <span id="toastMsg">操作成功</span>
     </div>
   </div>
 
   <!-- ========================================== -->
-  <!-- 核心 JavaScript (完全對應附件 w6GAS_2.txt)   -->
+  <!-- 核心 JavaScript (完全對應附件 w6GAS_3.txt)   -->
   <!-- ========================================== -->
   <script>
-    // 您的 GAS Web App API 網址
-    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbzpvbmcfa2ZOa1sp17yMnoUNeWmE83gEdCxgntjPXqj11eGEs8hkZrMCI01rKzvJtdAXg/exec";
+    // 最新指定的 GAS Web App API 網址
+    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbxdJM5Y5YjbRr5Tpj1ljPR0FXNPx3BVxYAhWIpmR1dBJWQKi5jRxXCuxTi7OSeSDU0eLA/exec";
 
     let state = {
-      isIngTheme: false,      // false = 甜美風 (Sweet), true = 進行式活力風 (ing)
       isMockMode: false,      // false = 連線真實 GAS, true = CodePen 本地模擬模式
       imgBase64A: null,
       imgBase64B: null,
@@ -542,8 +464,10 @@
     };
 
     window.addEventListener("DOMContentLoaded", () => {
+      // 預設截止時間為 30 分鐘後
       setQuickDeadline(30);
 
+      // 檢查網址參數 ?poll=P...
       const urlParams = new URLSearchParams(window.location.search);
       const pollId = urlParams.get("poll");
 
@@ -553,38 +477,6 @@
         showView("createView");
       }
     });
-
-    // ==========================================
-    // 主題切換 (甜美風 ⇄ ing 活力暗黑風)
-    // ==========================================
-    function toggleTheme() {
-      state.isIngTheme = !state.isIngTheme;
-      document.body.classList.toggle("theme-ing", state.isIngTheme);
-
-      const themeIcon = document.getElementById("themeIcon");
-      const themeText = document.getElementById("themeText");
-      const brandTitle = document.getElementById("brandTitle");
-      const brandLogoBox = document.getElementById("brandLogoBox");
-      const brandLogoIcon = document.getElementById("brandLogoIcon");
-
-      if (state.isIngTheme) {
-        themeIcon.className = "ph-fill ph-lightning text-cyan-400 text-sm";
-        themeText.textContent = "ing風";
-        brandTitle.textContent = "PICK-ING";
-        brandTitle.className = "font-black text-lg tracking-tight text-white";
-        brandLogoBox.className = "w-10 h-10 rounded-2xl bg-gradient-to-tr from-fuchsia-500 via-violet-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-fuchsia-500/30 group-hover:scale-105 transition";
-        brandLogoIcon.className = "ph-bold ph-camera text-white text-xl";
-        showToast("已切換為 ing 進行式活力風格 ⚡", "info");
-      } else {
-        themeIcon.className = "ph-fill ph-sparkle text-pink-500 text-sm";
-        themeText.textContent = "甜美風";
-        brandTitle.textContent = "SweetPick";
-        brandTitle.className = "font-black text-lg tracking-tight text-pink-600";
-        brandLogoBox.className = "w-10 h-10 rounded-2xl bg-gradient-to-tr from-pink-500 via-rose-400 to-purple-400 flex items-center justify-center shadow-lg shadow-pink-300/50 group-hover:scale-105 transition";
-        brandLogoIcon.className = "ph-fill ph-heart text-white text-xl animate-pulse";
-        showToast("已切換為馬卡龍甜美風格 ♡", "success");
-      }
-    }
 
     // ==========================================
     // 視圖切換與基礎工具
@@ -607,16 +499,19 @@
 
     function toggleMockMode() {
       state.isMockMode = !state.isMockMode;
+      const btn = document.getElementById("mockToggleBtn");
       const icon = document.getElementById("modeIcon");
       const text = document.getElementById("modeText");
 
       if (state.isMockMode) {
-        icon.className = "ph-fill ph-flask text-purple-500 text-sm";
-        text.textContent = "模擬";
+        icon.className = "ph-fill ph-sparkle text-purple-500 text-sm";
+        text.textContent = "本地模擬";
+        btn.classList.add("border-purple-300", "bg-purple-50", "text-purple-600");
         showToast("已切換為本地模擬模式（免後端可直接測試）", "info");
       } else {
-        icon.className = "ph-bold ph-cloud-check text-emerald-500 text-sm";
-        text.textContent = "GAS";
+        icon.className = "ph-bold ph-cloud-heart text-pink-500 text-sm";
+        text.textContent = "GAS 連線";
+        btn.classList.remove("border-purple-300", "bg-purple-50", "text-purple-600");
         showToast("已切換為真實 GAS 雲端連線", "success");
       }
     }
@@ -661,9 +556,10 @@
       return `${baseUrl}?poll=${pollId}`;
     }
 
-    // 智慧解析題目中是否附帶 [選項A vs 選項B] 標籤（相容 GAS 8 欄位結構）
+    // 智慧解析題目中是否附帶 [選項A vs 選項B] 標籤
     function parseTitleAndLabels(rawTitle) {
-      const match = rawTitle.match(/^(.*)\s*\[(.*?)\s*vs\s*(.*?)\]$/);
+      const str = String(rawTitle || "");
+      const match = str.match(/^(.*)\s*\[(.*?)\s*vs\s*(.*?)\]$/);
       if (match) {
         return {
           cleanTitle: match[1].trim(),
@@ -671,7 +567,35 @@
           labelB: match[3].trim() || "選項 B"
         };
       }
-      return { cleanTitle: rawTitle, labelA: "選項 A", labelB: "選項 B" };
+      return { cleanTitle: str, labelA: "選項 A", labelB: "選項 B" };
+    }
+
+    // ==========================================
+    // 圖片載入自動修復機制 (解決 Drive 縮圖破圖問題)
+    // ==========================================
+    function normalizeDriveImageUrl(url) {
+      if (!url) return "";
+      if (url.startsWith("data:image")) return url;
+
+      // 從 thumbnail?id=XXX 或 /d/XXX 擷取檔案 ID，轉為高相容性 googleusercontent 直連
+      const idMatch = url.match(/[?&]id=([^&]+)/) || url.match(/\/d\/([^=/]+)/);
+      if (idMatch && idMatch[1]) {
+        return `https://lh3.googleusercontent.com/d/${idMatch[1]}=w800`;
+      }
+      return url;
+    }
+
+    function bindSafeImage(imgElement, rawUrl) {
+      const primaryUrl = normalizeDriveImageUrl(rawUrl);
+      imgElement.onerror = function () {
+        const idMatch = String(rawUrl || "").match(/[?&]id=([^&]+)/) || String(rawUrl || "").match(/\/d\/([^=/]+)/);
+        if (idMatch && idMatch[1] && !this.dataset.retried) {
+          this.dataset.retried = "true";
+          this.src = `https://drive.google.com/thumbnail?id=${idMatch[1]}&sz=w800`;
+        }
+      };
+      imgElement.dataset.retried = "";
+      imgElement.src = primaryUrl;
     }
 
     // ==========================================
@@ -680,7 +604,7 @@
     function loadDemoPoll() {
       if (!state.isMockMode) toggleMockMode();
       const demoId = "P888888";
-      const db = JSON.parse(localStorage.getItem("sweetpick_merged_db") || "{}");
+      const db = JSON.parse(localStorage.getItem("sweetpick_w6_db") || "{}");
 
       const svgA = "data:image/svg+xml;utf8," + encodeURIComponent(
         `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
@@ -704,13 +628,13 @@
         title: "下午茶甜點選哪一個好呢？♡ [草莓鬆餅 vs 藍莓乳酪塔]",
         imgA: svgA,
         imgB: svgB,
-        votesA: 14,
-        votesB: 11,
+        votesA: 12,
+        votesB: 9,
         status: "open",
         deadline: new Date(Date.now() + 15 * 60000).toISOString()
       };
       localStorage.removeItem(`voted_${demoId}`);
-      localStorage.setItem("sweetpick_merged_db", JSON.stringify(db));
+      localStorage.setItem("sweetpick_w6_db", JSON.stringify(db));
       loadPollView(demoId);
     }
 
@@ -758,7 +682,7 @@
     }
 
     // ==========================================
-    // 核心技術 2：與附件 w6GAS_2.txt 完美對接的 API 通訊層
+    // 核心技術 2：與附件 w6GAS_3.txt 完美對接的 API 通訊層
     // ==========================================
     async function apiGetPoll(pollId) {
       if (state.isMockMode) return mockApiHandler("get", { pollId });
@@ -782,7 +706,7 @@
     function mockApiHandler(method, payload) {
       return new Promise((resolve) => {
         setTimeout(() => {
-          const db = JSON.parse(localStorage.getItem("sweetpick_merged_db") || "{}");
+          const db = JSON.parse(localStorage.getItem("sweetpick_w6_db") || "{}");
 
           if (method === "get") {
             const poll = db[payload.pollId];
@@ -802,7 +726,7 @@
               status: "open",
               deadline: payload.deadline
             };
-            localStorage.setItem("sweetpick_merged_db", JSON.stringify(db));
+            localStorage.setItem("sweetpick_w6_db", JSON.stringify(db));
             resolve({ success: true, pollId: payload.pollId });
           } else if (payload.action === "vote") {
             const poll = db[payload.pollId];
@@ -813,13 +737,13 @@
             }
             if (payload.choice === "A") poll.votesA += 1;
             if (payload.choice === "B") poll.votesB += 1;
-            localStorage.setItem("sweetpick_merged_db", JSON.stringify(db));
+            localStorage.setItem("sweetpick_w6_db", JSON.stringify(db));
             resolve({ success: true });
           } else if (payload.action === "reveal") {
             const poll = db[payload.pollId];
             if (poll) {
               poll.status = "revealed";
-              localStorage.setItem("sweetpick_merged_db", JSON.stringify(db));
+              localStorage.setItem("sweetpick_w6_db", JSON.stringify(db));
             }
             resolve({ success: true });
           }
@@ -837,7 +761,7 @@
       const deadlineVal = document.getElementById("deadlineInput").value;
 
       if (!rawTitle) return showToast("請先填寫投票題目唷！", "error");
-      if (!state.imgBase64A || !state.imgBase64B) return showToast("請拍攝或上傳 A 與 B 兩張照片！", "error");
+      if (!state.imgBase64A || !state.imgBase64B) return showToast("請拍攝或上傳 A 與 B 兩張美照！", "error");
       if (!deadlineVal) return showToast("請設定截止時間！", "error");
 
       const deadlineDate = new Date(deadlineVal);
@@ -845,14 +769,13 @@
         return showToast("截止時間要設定在未來唷！", "error");
       }
 
-      // 若有填寫自訂名稱，智慧附加到 title 尾端，完全不更動 GAS 欄位結構
       let finalTitle = rawTitle;
       if (labelA || labelB) {
         finalTitle = `${rawTitle} [${labelA || "選項 A"} vs ${labelB || "選項 B"}]`;
       }
 
       const newPollId = generatePollId();
-      setLoading(true, state.isMockMode ? "正在建立投票..." : "正在把美照存進 Google Drive...");
+      setLoading(true, state.isMockMode ? "正在建立甜美投票..." : "正在把美照存進 Google Drive...");
 
       try {
         const result = await apiPostAction({
@@ -878,7 +801,7 @@
         }
       } catch (err) {
         console.error(err);
-        showToast("連線失敗，請檢查 GAS FOLDER_ID 或切換「模擬」", "error");
+        showToast("連線失敗，請檢查 GAS FOLDER_ID 或切換「本地模擬」", "error");
       } finally {
         setLoading(false);
       }
@@ -918,7 +841,7 @@
         if (res && !res.error && res.id) {
           state.pollData = res;
           renderPollUI();
-          if (showFeedback) showToast("已更新最新票數 ♡");
+          if (showFeedback) showToast("已更新最新愛心票數 ♡");
         } else {
           showToast(res.error || "找不到此投票", "error");
         }
@@ -938,13 +861,15 @@
       document.getElementById("displayPollTitle").textContent = parsed.cleanTitle;
       document.getElementById("displayLabelA").textContent = parsed.labelA;
       document.getElementById("displayLabelB").textContent = parsed.labelB;
-      document.getElementById("displayImgA").src = data.imgA;
-      document.getElementById("displayImgB").src = data.imgB;
+
+      // 套用防破圖安全載入器
+      bindSafeImage(document.getElementById("displayImgA"), data.imgA);
+      bindSafeImage(document.getElementById("displayImgB"), data.imgB);
 
       const votesA = Number(data.votesA || 0);
       const votesB = Number(data.votesB || 0);
       const total = votesA + votesB;
-      document.getElementById("totalVotesText").innerHTML = `目前累積 <strong class="font-black text-pink-500">${total}</strong> 票`;
+      document.getElementById("totalVotesText").innerHTML = `目前累積 <strong class="text-pink-600 font-black">${total}</strong> 票`;
 
       const isExpired = data.deadline && (new Date() >= new Date(data.deadline));
       const isRevealed = data.status === "revealed" || isExpired;
@@ -952,11 +877,11 @@
 
       const statusBadge = document.getElementById("statusBadge");
       if (isRevealed) {
-        statusBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-amber-400/20 text-amber-500 border border-amber-400/40";
-        statusBadge.innerHTML = `<i class="ph-fill ph-crown"></i> 已開票揭曉`;
+        statusBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-700 border border-amber-200";
+        statusBadge.innerHTML = `<i class="ph-fill ph-crown text-amber-500"></i> 已開票揭曉`;
       } else {
-        statusBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold theme-pill";
-        statusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-current animate-ping"></span> 投票進行中`;
+        statusBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-pink-100 text-pink-600 border border-pink-200";
+        statusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-pink-500 animate-ping"></span> 投票進行中`;
       }
 
       document.getElementById("votedBadgeA").classList.toggle("hidden", userVotedChoice !== "A");
@@ -983,18 +908,18 @@
       const cardB = document.getElementById("cardOptionB");
       document.getElementById("crownA").classList.add("hidden");
       document.getElementById("crownB").classList.add("hidden");
-      cardA.classList.remove("border-amber-400", "ring-4", "ring-amber-300/40", "opacity-60");
-      cardB.classList.remove("border-amber-400", "ring-4", "ring-amber-300/40", "opacity-60");
+      cardA.classList.remove("border-amber-300", "ring-4", "ring-amber-200/60", "opacity-60");
+      cardB.classList.remove("border-amber-300", "ring-4", "ring-amber-200/60", "opacity-60");
 
       if (isRevealed) {
         document.getElementById("voteHintText").textContent = "🎉 開票時間到！最終人氣冠軍出爐囉";
         if (votesA > votesB) {
           document.getElementById("crownA").classList.remove("hidden");
-          cardA.classList.add("border-amber-400", "ring-4", "ring-amber-300/40");
+          cardA.classList.add("border-amber-300", "ring-4", "ring-amber-200/60");
           cardB.classList.add("opacity-60");
         } else if (votesB > votesA) {
           document.getElementById("crownB").classList.remove("hidden");
-          cardB.classList.add("border-amber-400", "ring-4", "ring-amber-300/40");
+          cardB.classList.add("border-amber-300", "ring-4", "ring-amber-200/60");
           cardA.classList.add("opacity-60");
         } else {
           document.getElementById("voteHintText").textContent = "💕 雙方平手！兩個都超級棒";
