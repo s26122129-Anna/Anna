@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>SweetPick ♡ 甜美拍照二選一投票器</title>
   
+  <!-- Open Graph 分享預覽設定 -->
+  <meta property="og:title" content="SweetPick ♡ 幫我二選一！即時拍照投票" />
+  <meta property="og:description" content="選擇困難救星！點開連結幫我決定選 A 還是選 B，倒數結束準時開票 ♡" />
+  <meta property="og:type" content="website" />
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   
@@ -125,20 +130,11 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <!-- CodePen 測試模式切換鈕 -->
-        <button id="mockToggleBtn" onclick="toggleMockMode()" title="切換真實 GAS / 本地模擬測試"
-          class="px-2.5 py-1.5 rounded-2xl text-[11px] font-bold border-2 transition flex items-center gap-1 bg-white/90 border-pink-200 text-pink-600 hover:bg-pink-50 shadow-sm">
-          <i class="ph-bold ph-cloud-heart text-pink-500 text-sm" id="modeIcon"></i>
-          <span id="modeText">GAS 連線</span>
-        </button>
-
-        <!-- 右上角隱藏彩蛋 (連續點擊 3 下喚出房主提前開票) -->
-        <button id="secretAdminBtn" onclick="handleSecretClick()" aria-label="隱藏彩蛋"
-          class="w-9 h-9 rounded-2xl bg-white/85 border-2 border-pink-100 flex items-center justify-center text-pink-300 hover:text-pink-500 active:scale-90 transition shadow-sm">
-          <i class="ph-fill ph-sparkle text-lg"></i>
-        </button>
-      </div>
+      <!-- 右上角隱藏彩蛋 (連續點擊 3 下喚出房主提前開票) -->
+      <button id="secretAdminBtn" onclick="handleSecretClick()" aria-label="隱藏彩蛋"
+        class="w-10 h-10 rounded-2xl bg-white/85 border-2 border-pink-100 flex items-center justify-center text-pink-300 hover:text-pink-500 active:scale-90 transition shadow-sm">
+        <i class="ph-fill ph-sparkle text-lg"></i>
+      </button>
     </header>
 
     <!-- ========================================== -->
@@ -153,7 +149,7 @@
             <span><i class="ph-fill ph-chat-circle-dots text-pink-500 mr-1 text-sm"></i>今天想請大家幫你挑什麼呢？</span>
             <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-100 text-rose-500">必填</span>
           </label>
-          <input id="pollTitleInput" type="text" maxlength="40" placeholder="例如：約會穿哪件洋裝？下午茶吃哪家？"
+          <input id="pollTitleInput" type="text" maxlength="40" placeholder="例如：約會穿哪件洋裝？午餐吃哪間？"
             class="w-full bg-pink-50/70 border-2 border-pink-200/80 focus:border-pink-400 focus:bg-white rounded-2xl px-4 py-3.5 text-sm font-bold text-rose-950 placeholder-pink-300 outline-none transition" />
         </div>
 
@@ -163,7 +159,7 @@
             <span class="text-xs font-bold text-pink-600">
               <i class="ph-fill ph-camera text-purple-400 mr-1 text-sm"></i>拍下兩個心動選項
             </span>
-            <span class="text-[11px] font-medium text-pink-400">自動 1:1 裁切 800px</span>
+            <span class="text-[11px] font-medium text-pink-400">自動 1:1 可愛正方形</span>
           </div>
 
           <div class="grid grid-cols-2 gap-3.5">
@@ -236,25 +232,9 @@
 
       </div>
 
-      <!-- CodePen 快速體驗區 -->
-      <div class="sweet-card rounded-2xl p-3.5 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <span class="w-8 h-8 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center">
-            <i class="ph-fill ph-cake text-base"></i>
-          </span>
-          <div>
-            <p class="text-xs font-extrabold text-rose-950">CodePen 快速預覽</p>
-            <p class="text-[10px] text-pink-400">載入內建下午茶二選一範例</p>
-          </div>
-        </div>
-        <button onclick="loadDemoPoll()" class="px-3.5 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-700 text-xs font-extrabold transition">
-          試玩範例 ✨
-        </button>
-      </div>
-
       <!-- 底部說明 -->
       <p class="text-center text-[11px] font-medium text-pink-400/90 px-3 leading-relaxed">
-        小秘密：連點右上角 <i class="ph-fill ph-sparkle text-pink-500"></i> 3 下可喚出房主提前開票彩蛋！
+        小秘密：在投票畫面連點右上角 <i class="ph-fill ph-sparkle text-pink-500"></i> 3 下，房主可隨時提前開票！
       </p>
     </main>
 
@@ -361,9 +341,9 @@
             ✨ 點擊喜歡的照片投下心動一票吧！
           </p>
 
-          <!-- 專屬分享網址顯示框 (方便 CodePen 預覽與一鍵複製) -->
+          <!-- GitHub Pages 專屬分享網址顯示框 -->
           <div class="bg-pink-50/90 border border-pink-200 rounded-2xl px-3 py-2 flex items-center justify-between gap-2">
-            <span id="shareUrlPreview" class="text-[11px] font-mono text-pink-600 truncate select-all">?poll=P000000</span>
+            <span id="shareUrlPreview" class="text-[11px] font-mono text-pink-600 truncate select-all">https://...</span>
             <button onclick="copyShareLink()" class="shrink-0 px-2.5 py-1 rounded-xl bg-pink-500 hover:bg-pink-600 text-white text-[11px] font-bold transition">
               複製網址
             </button>
@@ -445,14 +425,13 @@
   </div>
 
   <!-- ========================================== -->
-  <!-- 核心 JavaScript (完全對應附件 w6GAS_3.txt)   -->
+  <!-- 核心 JavaScript (完全對應 GAS 後端 API)       -->
   <!-- ========================================== -->
   <script>
-    // 最新指定的 GAS Web App API 網址
+    // 您的 GAS Web App API 網址
     const GAS_API_URL = "https://script.google.com/macros/s/AKfycbxdJM5Y5YjbRr5Tpj1ljPR0FXNPx3BVxYAhWIpmR1dBJWQKi5jRxXCuxTi7OSeSDU0eLA/exec";
 
     let state = {
-      isMockMode: false,      // false = 連線真實 GAS, true = CodePen 本地模擬模式
       imgBase64A: null,
       imgBase64B: null,
       currentPollId: null,
@@ -467,7 +446,7 @@
       // 預設截止時間為 30 分鐘後
       setQuickDeadline(30);
 
-      // 檢查網址參數 ?poll=P...
+      // 檢查 GitHub Pages 網址參數 ?poll=P...
       const urlParams = new URLSearchParams(window.location.search);
       const pollId = urlParams.get("poll");
 
@@ -475,6 +454,17 @@
         loadPollView(pollId);
       } else {
         showView("createView");
+      }
+    });
+
+    // 支援瀏覽器上一頁 / 下一頁切換
+    window.addEventListener("popstate", () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const pollId = urlParams.get("poll");
+      if (pollId) {
+        loadPollView(pollId);
+      } else {
+        goHome(false);
       }
     });
 
@@ -487,33 +477,15 @@
       document.getElementById(viewId).classList.remove("hidden");
     }
 
-    function goHome() {
+    function goHome(pushState = true) {
       clearInterval(state.countdownTimer);
       clearInterval(state.autoRefreshTimer);
       state.currentPollId = null;
-      try {
-        window.history.pushState({}, "", window.location.pathname);
-      } catch (e) {}
-      showView("createView");
-    }
-
-    function toggleMockMode() {
-      state.isMockMode = !state.isMockMode;
-      const btn = document.getElementById("mockToggleBtn");
-      const icon = document.getElementById("modeIcon");
-      const text = document.getElementById("modeText");
-
-      if (state.isMockMode) {
-        icon.className = "ph-fill ph-sparkle text-purple-500 text-sm";
-        text.textContent = "本地模擬";
-        btn.classList.add("border-purple-300", "bg-purple-50", "text-purple-600");
-        showToast("已切換為本地模擬模式（免後端可直接測試）", "info");
-      } else {
-        icon.className = "ph-bold ph-cloud-heart text-pink-500 text-sm";
-        text.textContent = "GAS 連線";
-        btn.classList.remove("border-purple-300", "bg-purple-50", "text-purple-600");
-        showToast("已切換為真實 GAS 雲端連線", "success");
+      if (pushState) {
+        const cleanUrl = window.location.origin + window.location.pathname;
+        window.history.pushState({}, "", cleanUrl);
       }
+      showView("createView");
     }
 
     function setLoading(show, text = "處理中...") {
@@ -551,12 +523,13 @@
       return "P" + randomPart;
     }
 
+    // 組合完整的 GitHub Pages 分享網址
     function getShareUrl(pollId) {
-      const baseUrl = window.location.href.split("?")[0];
+      const baseUrl = window.location.origin + window.location.pathname;
       return `${baseUrl}?poll=${pollId}`;
     }
 
-    // 智慧解析題目中是否附帶 [選項A vs 選項B] 標籤
+    // 解析題目中附帶的 [選項A vs 選項B]
     function parseTitleAndLabels(rawTitle) {
       const str = String(rawTitle || "");
       const match = str.match(/^(.*)\s*\[(.*?)\s*vs\s*(.*?)\]$/);
@@ -571,13 +544,12 @@
     }
 
     // ==========================================
-    // 圖片載入自動修復機制 (解決 Drive 縮圖破圖問題)
+    // 圖片載入自動修復機制 (防止 Google Drive 縮圖破圖)
     // ==========================================
     function normalizeDriveImageUrl(url) {
       if (!url) return "";
       if (url.startsWith("data:image")) return url;
 
-      // 從 thumbnail?id=XXX 或 /d/XXX 擷取檔案 ID，轉為高相容性 googleusercontent 直連
       const idMatch = url.match(/[?&]id=([^&]+)/) || url.match(/\/d\/([^=/]+)/);
       if (idMatch && idMatch[1]) {
         return `https://lh3.googleusercontent.com/d/${idMatch[1]}=w800`;
@@ -596,46 +568,6 @@
       };
       imgElement.dataset.retried = "";
       imgElement.src = primaryUrl;
-    }
-
-    // ==========================================
-    // CodePen 內建範例一鍵試玩
-    // ==========================================
-    function loadDemoPoll() {
-      if (!state.isMockMode) toggleMockMode();
-      const demoId = "P888888";
-      const db = JSON.parse(localStorage.getItem("sweetpick_w6_db") || "{}");
-
-      const svgA = "data:image/svg+xml;utf8," + encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
-          <rect width="400" height="400" fill="#ffe4e6"/>
-          <circle cx="200" cy="180" r="95" fill="#fb7185"/>
-          <circle cx="170" cy="155" r="14" fill="#fff1f2" opacity="0.7"/>
-          <text x="200" y="330" font-family="sans-serif" font-size="28" font-weight="bold" fill="#be123c" text-anchor="middle">🍓 草莓奶油鬆餅</text>
-        </svg>`
-      );
-      const svgB = "data:image/svg+xml;utf8," + encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
-          <rect width="400" height="400" fill="#f3e8ff"/>
-          <rect x="115" y="100" width="170" height="160" rx="40" fill="#c084fc"/>
-          <circle cx="155" cy="140" r="14" fill="#faf5ff" opacity="0.7"/>
-          <text x="200" y="330" font-family="sans-serif" font-size="28" font-weight="bold" fill="#6b21a8" text-anchor="middle">🍇 藍莓生乳酪塔</text>
-        </svg>`
-      );
-
-      db[demoId] = {
-        id: demoId,
-        title: "下午茶甜點選哪一個好呢？♡ [草莓鬆餅 vs 藍莓乳酪塔]",
-        imgA: svgA,
-        imgB: svgB,
-        votesA: 12,
-        votesB: 9,
-        status: "open",
-        deadline: new Date(Date.now() + 15 * 60000).toISOString()
-      };
-      localStorage.removeItem(`voted_${demoId}`);
-      localStorage.setItem("sweetpick_w6_db", JSON.stringify(db));
-      loadPollView(demoId);
     }
 
     // ==========================================
@@ -682,73 +614,21 @@
     }
 
     // ==========================================
-    // 核心技術 2：與附件 w6GAS_3.txt 完美對接的 API 通訊層
+    // 核心技術 2：GAS API 通訊層 (GET / POST)
     // ==========================================
     async function apiGetPoll(pollId) {
-      if (state.isMockMode) return mockApiHandler("get", { pollId });
-
       const url = `${GAS_API_URL}?poll=${encodeURIComponent(pollId)}`;
       const res = await fetch(url);
       return await res.json();
     }
 
     async function apiPostAction(payload) {
-      if (state.isMockMode) return mockApiHandler("post", payload);
-
       const res = await fetch(GAS_API_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
       return await res.json();
-    }
-
-    function mockApiHandler(method, payload) {
-      return new Promise((resolve) => {
-        setTimeout(() => {
-          const db = JSON.parse(localStorage.getItem("sweetpick_w6_db") || "{}");
-
-          if (method === "get") {
-            const poll = db[payload.pollId];
-            if (!poll) resolve({ error: "找不到此投票" });
-            else resolve(poll);
-            return;
-          }
-
-          if (payload.action === "create") {
-            db[payload.pollId] = {
-              id: payload.pollId,
-              title: payload.title,
-              imgA: payload.imgA,
-              imgB: payload.imgB,
-              votesA: 0,
-              votesB: 0,
-              status: "open",
-              deadline: payload.deadline
-            };
-            localStorage.setItem("sweetpick_w6_db", JSON.stringify(db));
-            resolve({ success: true, pollId: payload.pollId });
-          } else if (payload.action === "vote") {
-            const poll = db[payload.pollId];
-            if (!poll) return resolve({ success: false, error: "找不到投票" });
-            const isExpired = poll.deadline && (new Date() >= new Date(poll.deadline));
-            if (poll.status === "revealed" || isExpired) {
-              return resolve({ success: false, error: "投票已截止" });
-            }
-            if (payload.choice === "A") poll.votesA += 1;
-            if (payload.choice === "B") poll.votesB += 1;
-            localStorage.setItem("sweetpick_w6_db", JSON.stringify(db));
-            resolve({ success: true });
-          } else if (payload.action === "reveal") {
-            const poll = db[payload.pollId];
-            if (poll) {
-              poll.status = "revealed";
-              localStorage.setItem("sweetpick_w6_db", JSON.stringify(db));
-            }
-            resolve({ success: true });
-          }
-        }, 450);
-      });
     }
 
     // ==========================================
@@ -775,7 +655,7 @@
       }
 
       const newPollId = generatePollId();
-      setLoading(true, state.isMockMode ? "正在建立甜美投票..." : "正在把美照存進 Google Drive...");
+      setLoading(true, "正在把美照存進 Google Drive...");
 
       try {
         const result = await apiPostAction({
@@ -789,10 +669,8 @@
 
         if (result.success) {
           const finalId = result.pollId || newPollId;
-          try {
-            const newUrl = `${window.location.pathname}?poll=${finalId}`;
-            window.history.pushState({ pollId: finalId }, "", newUrl);
-          } catch (e) {}
+          const shareUrl = getShareUrl(finalId);
+          window.history.pushState({ pollId: finalId }, "", shareUrl);
 
           showToast("投票建立成功！快傳給朋友吧 ♡");
           await loadPollView(finalId);
@@ -801,7 +679,7 @@
         }
       } catch (err) {
         console.error(err);
-        showToast("連線失敗，請檢查 GAS FOLDER_ID 或切換「本地模擬」", "error");
+        showToast("雲端連線失敗，請確認 GAS 部署權限與 FOLDER_ID", "error");
       } finally {
         setLoading(false);
       }
@@ -820,6 +698,7 @@
         await refreshPollData(false);
         startCountdown();
 
+        // 每 8 秒自動同步最新票數
         clearInterval(state.autoRefreshTimer);
         state.autoRefreshTimer = setInterval(() => {
           refreshPollData(false);
@@ -862,7 +741,7 @@
       document.getElementById("displayLabelA").textContent = parsed.labelA;
       document.getElementById("displayLabelB").textContent = parsed.labelB;
 
-      // 套用防破圖安全載入器
+      // 防破圖安全載入器
       bindSafeImage(document.getElementById("displayImgA"), data.imgA);
       bindSafeImage(document.getElementById("displayImgB"), data.imgB);
 
@@ -1083,4 +962,5 @@
     }
   </script>
 </body>
+</html>
 </html>
